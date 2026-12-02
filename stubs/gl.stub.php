@@ -28,6 +28,18 @@ const GL_VENDOR = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_EXTENSIONS
+ */
+const GL_EXTENSIONS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_NUM_EXTENSIONS
+ */
+const GL_NUM_EXTENSIONS = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_SHADING_LANGUAGE_VERSION
  */
 const GL_SHADING_LANGUAGE_VERSION = UNKNOWN;
@@ -65,6 +77,8 @@ const GL_MAX_TEXTURE_SIZE = UNKNOWN;
 function glGetError(): int {}
 
 function glGetString(int $name): ?string {}
+
+function glGetStringi(int $name, int $index): ?string {}
 
 /**
  * $data is the list of ints GL writes for $pname: 4 for GL_VIEWPORT, GL_SCISSOR_BOX, GL_COLOR_WRITEMASK,
@@ -443,6 +457,22 @@ const GL_TEXTURE0 = UNKNOWN;
  * @cvalue GL_RGBA
  */
 const GL_RGBA = UNKNOWN;
+
+#ifdef GL_BGRA
+/**
+ * @var int
+ * @cvalue GL_BGRA
+ */
+const GL_BGRA = UNKNOWN;
+#endif
+
+#ifdef GL_BGRA_EXT
+/**
+ * @var int
+ * @cvalue GL_BGRA_EXT
+ */
+const GL_BGRA_EXT = UNKNOWN;
+#endif
 
 /**
  * @var int

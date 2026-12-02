@@ -69,6 +69,25 @@ ZEND_FUNCTION(glGetString)
 	RETURN_STRING((const char *) value);
 }
 
+ZEND_FUNCTION(glGetStringi)
+{
+	zend_long name, index;
+	const GLubyte *value;
+
+	OPENGL_REQUIRE_CONTEXT();
+
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(name)
+		Z_PARAM_LONG(index)
+	ZEND_PARSE_PARAMETERS_END();
+
+	value = glGetStringi((GLenum) name, (GLuint) index);
+	if (value == NULL) {
+		RETURN_NULL();
+	}
+	RETURN_STRING((const char *) value);
+}
+
 ZEND_FUNCTION(glGetIntegerv)
 {
 	zend_long pname;

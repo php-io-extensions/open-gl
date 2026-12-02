@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-02
+
+* **Bound**: `GL_BGRA_EXT` (EXT_texture_format_BGRA8888), `@cvalue` under `#ifdef GL_BGRA_EXT`; `src/runtime.h` includes `<GLES2/gl2ext.h>` beside the GLES3 header on Linux (both from `libgles-dev`, already required through `glesv2`), and the pixel tables size a `GL_BGRA_EXT` string as four bytes a pixel. Linux only: macOS's header has none. An extension a context may lack: `tests/TextureTest.php` uploads BGRA with it as format and internal format and reads it back swapped, where the constant is defined and the context lists the extension, skipped by name otherwise. Version stays 0.11.1.
+* **Bound**: `glGetStringi`, `GL_EXTENSIONS` and `GL_NUM_EXTENSIONS` (core in OpenGL 3.0 and OpenGL ES 3.0, both platforms): a context's own list of its extensions. An index past `GL_NUM_EXTENSIONS` goes to GL, which answers `GL_INVALID_VALUE` and NULL; no refusal site. `tests/ContextTest.php` reads the count and every name below it.
+* **Bound**: `GL_BGRA` (core desktop OpenGL 1.2), `@cvalue` under `#ifdef GL_BGRA` in `stubs/gl.stub.php`: it exists on macOS; the Linux build's OpenGL ES 3 header has no `GL_BGRA`, so there it is not defined. The pixel tables already sized `GL_BGRA`. `tests/TextureTest.php` uploads BGRA bytes and reads them back as RGBA with red and blue swapped, skipped by name where the constant is not defined. Version stays 0.11.1.
+
 ## 2026-11-06
 
 * **ext-guard**: enrolled; `bindings.json` holds six refusal sites, each with a probe in `tests/Probes` run on a `--enable-opengl-probes` build (`OPENGL_PROBE_OFF=<site>` turns one off): `opengl-no-context` (macOS), `opengl-attrib-terminator` (CGL), `opengl-bytes-length`, `opengl-null-address`, `opengl-list-count`, `opengl-wl-null-window` (Linux). The over-read probes run the crash under libgmalloc on macOS, as glfw's do. [data](architecture/data.md).

@@ -93,6 +93,10 @@ static bool opengl_pixel_bytes(GLenum format, GLenum type, size_t *bytes)
 #ifdef GL_BGRA
 		case GL_BGRA:
 #endif
+#if defined(GL_BGRA_EXT) && !defined(GL_BGRA)
+		/* The same value as GL_BGRA, where only the OpenGL ES extension header defines it. */
+		case GL_BGRA_EXT:
+#endif
 #ifdef GL_BGRA_INTEGER
 		case GL_BGRA_INTEGER:
 #endif

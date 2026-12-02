@@ -30,6 +30,53 @@ it('uploads into a texture and reads the framebuffer back into an address', func
     glDeleteTextures(1, [$texture]);
 });
 
+it('uploads BGRA pixels, which read back as RGBA with red and blue swapped', function (): void {
+    [$framebuffer, $texture] = textureFramebuffer(2, 1);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 2, 1, GL_BGRA, GL_UNSIGNED_BYTE, "\x01\x02\x03\x04\x11\x12\x13\x14");
+
+    expect(readPixels(0, 0, 2, 1, GL_RGBA, GL_UNSIGNED_BYTE, 8))->toBe("\x03\x02\x01\x04\x13\x12\x11\x14");
+
+    glDeleteFramebuffers(1, [$framebuffer]);
+    glDeleteTextures(1, [$texture]);
+})->skip(! defined('GL_BGRA'), 'GL_BGRA is desktop OpenGL; the OpenGL ES header has none');
+
+/** Whether the current context lists the extension, by glGetStringi over GL_NUM_EXTENSIONS. */
+function contextHasExtension(string $extension): bool
+{
+    glContext();
+    glGetIntegerv(GL_NUM_EXTENSIONS, $count);
+    for ($index = 0; $index < $count[0]; $index++) {
+        if (glGetStringi(GL_EXTENSIONS, $index) === $extension) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+it('uploads BGRA pixels through EXT_texture_format_BGRA8888, which read back as RGBA with red and blue swapped', function (): void {
+    if (! contextHasExtension('GL_EXT_texture_format_BGRA8888')) {
+        $this->markTestSkipped('the context does not list GL_EXT_texture_format_BGRA8888');
+    }
+    glContext();
+    glGenTextures(1, $textures);
+    glBindTexture(GL_TEXTURE_2D, $textures[0]);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_BGRA_EXT, 2, 1, 0, GL_BGRA_EXT, GL_UNSIGNED_BYTE, null);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+    glGenFramebuffers(1, $framebuffers);
+    glBindFramebuffer(GL_FRAMEBUFFER, $framebuffers[0]);
+    glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, $textures[0], 0);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 2, 1, GL_BGRA_EXT, GL_UNSIGNED_BYTE, "\x01\x02\x03\x04\x11\x12\x13\x14");
+
+    expect(glCheckFramebufferStatus(GL_FRAMEBUFFER))->toBe(GL_FRAMEBUFFER_COMPLETE)
+        ->and(readPixels(0, 0, 2, 1, GL_RGBA, GL_UNSIGNED_BYTE, 8))->toBe("\x03\x02\x01\x04\x13\x12\x11\x14");
+
+    glDeleteFramebuffers(1, $framebuffers);
+    glDeleteTextures(1, $textures);
+})->skip(! defined('GL_BGRA_EXT'), 'GL_BGRA_EXT is an OpenGL ES extension constant; the desktop OpenGL header has none');
+
 it('sizes strings by the pixel-store alignment and row length', function (): void {
     [$framebuffer, $texture] = textureFramebuffer(3, 2);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 8);

@@ -17,7 +17,9 @@ The stubs are the declaration. This is the grouping. Every `gl*` function requir
 
 # State
 
-`glGetError`, `glGetString`, `glGetIntegerv`, `glFlush`, `glFinish`.
+`glGetError`, `glGetString`, `glGetStringi`, `glGetIntegerv`, `glFlush`, `glFinish`.
+
+`glGetStringi(GL_EXTENSIONS, $index)` answers the context's extensions one by one, below `GL_NUM_EXTENSIONS` (read with `glGetIntegerv`); an index past it is GL's to refuse, with `GL_INVALID_VALUE` and NULL.
 
 `glGetIntegerv` fills 4 ints for `GL_VIEWPORT` and `GL_SCISSOR_BOX`, 2 for `GL_MAX_VIEWPORT_DIMS`, and 1 for every other pname.
 
@@ -41,7 +43,7 @@ Constants: `GL_ARRAY_BUFFER`, `GL_ELEMENT_ARRAY_BUFFER`, `GL_PIXEL_PACK_BUFFER`,
 
 `glGenTextures`, `glBindTexture`, `glTexImage2D`, `glTexSubImage2D`, `glTexParameteri`, `glActiveTexture`, `glDeleteTextures`, `glPixelStorei`, `glGenFramebuffers`, `glBindFramebuffer`, `glFramebufferTexture2D`, `glCheckFramebufferStatus`, `glDeleteFramebuffers`, `glGenRenderbuffers`, `glBindRenderbuffer`, `glRenderbufferStorage`, `glRenderbufferStorageMultisample`, `glFramebufferRenderbuffer`, `glDeleteRenderbuffers`, `glBlitFramebuffer`, `glDrawBuffers`, `glReadBuffer`, `glReadPixels`.
 
-Constants: `GL_TEXTURE_2D`, `GL_TEXTURE0`, `GL_RGBA`, `GL_RGBA8`, `GL_RGB`, `GL_RG`, `GL_RED`, `GL_RED_INTEGER`, `GL_R8`, `GL_R8UI`, `GL_R32UI`, `GL_RG32F`, `GL_RGBA32F`, `GL_DEPTH24_STENCIL8`, `GL_TEXTURE_MIN_FILTER`, `GL_TEXTURE_MAG_FILTER`, `GL_TEXTURE_WRAP_S`, `GL_TEXTURE_WRAP_T`, `GL_NEAREST`, `GL_LINEAR`, `GL_CLAMP_TO_EDGE`, `GL_UNPACK_ALIGNMENT`, `GL_UNPACK_ROW_LENGTH`, `GL_PACK_ALIGNMENT`, `GL_PACK_ROW_LENGTH`, `GL_UNPACK_SKIP_ROWS`, `GL_UNPACK_SKIP_PIXELS`, `GL_PACK_SKIP_ROWS`, `GL_PACK_SKIP_PIXELS`, `GL_FRAMEBUFFER`, `GL_READ_FRAMEBUFFER`, `GL_DRAW_FRAMEBUFFER`, `GL_RENDERBUFFER`, `GL_COLOR_ATTACHMENT0`, `GL_DEPTH_STENCIL_ATTACHMENT`, `GL_FRAMEBUFFER_COMPLETE`, `GL_COLOR_BUFFER_BIT`, `GL_DEPTH_BUFFER_BIT`, `GL_STENCIL_BUFFER_BIT`, `GL_PIXEL_PACK_BUFFER_BINDING`, `GL_DRAW_FRAMEBUFFER_BINDING`, `GL_READ_FRAMEBUFFER_BINDING`.
+Constants: `GL_TEXTURE_2D`, `GL_TEXTURE0`, `GL_RGBA`, `GL_BGRA` (desktop OpenGL: macOS only; OpenGL ES has none), `GL_BGRA_EXT` (EXT_texture_format_BGRA8888 from `<GLES2/gl2ext.h>`: Linux only, and usable only where the context lists the extension; there it is also the texture's internal format), `GL_RGBA8`, `GL_RGB`, `GL_RG`, `GL_RED`, `GL_RED_INTEGER`, `GL_R8`, `GL_R8UI`, `GL_R32UI`, `GL_RG32F`, `GL_RGBA32F`, `GL_DEPTH24_STENCIL8`, `GL_TEXTURE_MIN_FILTER`, `GL_TEXTURE_MAG_FILTER`, `GL_TEXTURE_WRAP_S`, `GL_TEXTURE_WRAP_T`, `GL_NEAREST`, `GL_LINEAR`, `GL_CLAMP_TO_EDGE`, `GL_UNPACK_ALIGNMENT`, `GL_UNPACK_ROW_LENGTH`, `GL_PACK_ALIGNMENT`, `GL_PACK_ROW_LENGTH`, `GL_UNPACK_SKIP_ROWS`, `GL_UNPACK_SKIP_PIXELS`, `GL_PACK_SKIP_ROWS`, `GL_PACK_SKIP_PIXELS`, `GL_FRAMEBUFFER`, `GL_READ_FRAMEBUFFER`, `GL_DRAW_FRAMEBUFFER`, `GL_RENDERBUFFER`, `GL_COLOR_ATTACHMENT0`, `GL_DEPTH_STENCIL_ATTACHMENT`, `GL_FRAMEBUFFER_COMPLETE`, `GL_COLOR_BUFFER_BIT`, `GL_DEPTH_BUFFER_BIT`, `GL_STENCIL_BUFFER_BIT`, `GL_PIXEL_PACK_BUFFER_BINDING`, `GL_DRAW_FRAMEBUFFER_BINDING`, `GL_READ_FRAMEBUFFER_BINDING`.
 
 # Draws
 

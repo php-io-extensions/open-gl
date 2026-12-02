@@ -10,6 +10,22 @@ it('refuses a GL call with no current context on macOS, where GL crashes, and ma
     expect($output)->toBe(MAC ? 'glGetString(): no current OpenGL context' : 'NULL');
 });
 
+it('lists the context\'s extensions by index', function (): void {
+    glContext();
+    glGetIntegerv(GL_NUM_EXTENSIONS, $count);
+    $empty = [];
+    for ($index = 0; $index < $count[0]; $index++) {
+        $name = glGetStringi(GL_EXTENSIONS, $index);
+        if (is_null($name) || $name === '') {
+            $empty[] = $index;
+        }
+    }
+
+    expect($count[0])->toBeGreaterThanOrEqual(0)
+        ->and($empty)->toBe([])
+        ->and(glGetError())->toBe(GL_NO_ERROR);
+});
+
 it('makes an offscreen context of the platform\'s dialect current', function (): void {
     glContext();
 
