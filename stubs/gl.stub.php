@@ -429,6 +429,8 @@ function glDisableVertexAttribArray(int $index): void {}
 
 function glVertexAttribPointer(int $index, int $size, int $type, bool $normalized, int $stride, int $pointer): void {}
 
+function glVertexAttribDivisor(int $index, int $divisor): void {}
+
 /** The mapped address, or 0 when GL fails. */
 function glMapBufferRange(int $target, int $offset, int $length, int $access): int {}
 
@@ -572,6 +574,18 @@ const GL_CLAMP_TO_EDGE = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_REPEAT
+ */
+const GL_REPEAT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_MIRRORED_REPEAT
+ */
+const GL_MIRRORED_REPEAT = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_UNPACK_ALIGNMENT
  */
 const GL_UNPACK_ALIGNMENT = UNKNOWN;
@@ -662,6 +676,12 @@ const GL_FRAMEBUFFER_COMPLETE = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_FRAMEBUFFER_UNDEFINED
+ */
+const GL_FRAMEBUFFER_UNDEFINED = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_COLOR_BUFFER_BIT
  */
 const GL_COLOR_BUFFER_BIT = UNKNOWN;
@@ -716,6 +736,16 @@ function glActiveTexture(int $texture): void {}
 
 /** $textures is a list of ints: GL reads $n of them. */
 function glDeleteTextures(int $n, array $textures): void {}
+
+/** $samplers is the list of $n names GL writes. */
+function glGenSamplers(int $n, ?array &$samplers): void {}
+
+function glBindSampler(int $unit, int $sampler): void {}
+
+function glSamplerParameteri(int $sampler, int $pname, int $param): void {}
+
+/** $samplers is a list of ints: GL reads $n of them. */
+function glDeleteSamplers(int $n, array $samplers): void {}
 
 function glPixelStorei(int $pname, int $param): void {}
 
@@ -802,6 +832,42 @@ const GL_ONE_MINUS_SRC_ALPHA = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_SRC_COLOR
+ */
+const GL_SRC_COLOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_ONE_MINUS_SRC_COLOR
+ */
+const GL_ONE_MINUS_SRC_COLOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_DST_COLOR
+ */
+const GL_DST_COLOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_ONE_MINUS_DST_COLOR
+ */
+const GL_ONE_MINUS_DST_COLOR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_DST_ALPHA
+ */
+const GL_DST_ALPHA = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_ONE_MINUS_DST_ALPHA
+ */
+const GL_ONE_MINUS_DST_ALPHA = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_ONE
  */
 const GL_ONE = UNKNOWN;
@@ -817,6 +883,30 @@ const GL_ZERO = UNKNOWN;
  * @cvalue GL_FUNC_ADD
  */
 const GL_FUNC_ADD = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_FUNC_SUBTRACT
+ */
+const GL_FUNC_SUBTRACT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_FUNC_REVERSE_SUBTRACT
+ */
+const GL_FUNC_REVERSE_SUBTRACT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_MIN
+ */
+const GL_MIN = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_MAX
+ */
+const GL_MAX = UNKNOWN;
 
 /**
  * @var int
@@ -841,6 +931,30 @@ const GL_EQUAL = UNKNOWN;
  * @cvalue GL_NOTEQUAL
  */
 const GL_NOTEQUAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_LESS
+ */
+const GL_LESS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_LEQUAL
+ */
+const GL_LEQUAL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_GREATER
+ */
+const GL_GREATER = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_GEQUAL
+ */
+const GL_GEQUAL = UNKNOWN;
 
 /**
  * @var int
@@ -871,6 +985,18 @@ const GL_INCR_WRAP = UNKNOWN;
  * @cvalue GL_DECR_WRAP
  */
 const GL_DECR_WRAP = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_INCR
+ */
+const GL_INCR = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_DECR
+ */
+const GL_DECR = UNKNOWN;
 
 /**
  * @var int
@@ -969,3 +1095,7 @@ function glFrontFace(int $mode): void {}
 function glDrawArrays(int $mode, int $first, int $count): void {}
 
 function glDrawElements(int $mode, int $count, int $type, int $indices): void {}
+
+function glDrawArraysInstanced(int $mode, int $first, int $count, int $instancecount): void {}
+
+function glDrawElementsInstanced(int $mode, int $count, int $type, int $indices, int $instancecount): void {}

@@ -255,3 +255,34 @@ ZEND_FUNCTION(glDrawElements)
 
 	glDrawElements((GLenum) mode, (GLsizei) count, (GLenum) type, (const void *) (uintptr_t) indices);
 }
+
+ZEND_FUNCTION(glDrawArraysInstanced)
+{
+	zend_long mode, first, count, instancecount;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(4, 4)
+		Z_PARAM_LONG(mode)
+		Z_PARAM_LONG(first)
+		Z_PARAM_LONG(count)
+		Z_PARAM_LONG(instancecount)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glDrawArraysInstanced((GLenum) mode, (GLint) first, (GLsizei) count, (GLsizei) instancecount);
+}
+
+ZEND_FUNCTION(glDrawElementsInstanced)
+{
+	zend_long mode, count, type, indices, instancecount;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_LONG(mode)
+		Z_PARAM_LONG(count)
+		Z_PARAM_LONG(type)
+		Z_PARAM_LONG(indices)
+		Z_PARAM_LONG(instancecount)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glDrawElementsInstanced((GLenum) mode, (GLsizei) count, (GLenum) type, (const void *) (uintptr_t) indices, (GLsizei) instancecount);
+}

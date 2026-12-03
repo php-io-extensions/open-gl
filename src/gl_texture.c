@@ -273,6 +273,65 @@ ZEND_FUNCTION(glDeleteTextures)
 	}
 }
 
+ZEND_FUNCTION(glGenSamplers)
+{
+	zend_long n;
+	zval *samplers;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(n)
+		Z_PARAM_ZVAL(samplers)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!opengl_gen_names(n, samplers, glGenSamplers)) {
+		RETURN_THROWS();
+	}
+}
+
+ZEND_FUNCTION(glBindSampler)
+{
+	zend_long unit, sampler;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(unit)
+		Z_PARAM_LONG(sampler)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glBindSampler((GLuint) unit, (GLuint) sampler);
+}
+
+ZEND_FUNCTION(glSamplerParameteri)
+{
+	zend_long sampler, pname, param;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(3, 3)
+		Z_PARAM_LONG(sampler)
+		Z_PARAM_LONG(pname)
+		Z_PARAM_LONG(param)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glSamplerParameteri((GLuint) sampler, (GLenum) pname, (GLint) param);
+}
+
+ZEND_FUNCTION(glDeleteSamplers)
+{
+	zend_long n;
+	HashTable *samplers;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(2, 2)
+		Z_PARAM_LONG(n)
+		Z_PARAM_ARRAY_HT(samplers)
+	ZEND_PARSE_PARAMETERS_END();
+
+	if (!opengl_delete_names(n, samplers, 2, glDeleteSamplers)) {
+		RETURN_THROWS();
+	}
+}
+
 ZEND_FUNCTION(glPixelStorei)
 {
 	zend_long pname, param;

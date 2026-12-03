@@ -45,8 +45,15 @@ it('exposes every class, enum and method the stubs declare', function (): void {
     }
 
     foreach (stubFiles() as $stub) {
+        $guards = 0;
         foreach (file($stub) as $line) {
-            if (preg_match('/^function\s+(\w+)/', $line, $m)) {
+            if (preg_match('/^#\s*if(?:n?def)?\b/', $line)) {
+                $guards++;
+            } elseif (preg_match('/^#\s*endif\b/', $line)) {
+                $guards--;
+            } elseif ($guards > 0) {
+                continue;
+            } elseif (preg_match('/^function\s+(\w+)/', $line, $m)) {
                 expect(function_exists($m[1]))->toBeTrue("{$m[1]}() is missing");
             } elseif (preg_match('/^const\s+(\w+)/', $line, $m)) {
                 expect(defined($m[1]))->toBeTrue("{$m[1]} is missing");

@@ -4,7 +4,7 @@ title: Bindings
 description: The gl, CGL, and EGL surface, grouped the way the extension was built.
 tags: [opengl, api]
 status: draft
-generated: { by: grok/4.7, at: 2026-10-04T23:50:00-04:00 }
+generated: { by: claude-opus/5.5, at: 2026-12-03T05:13:45Z }
 sources:
   - id: stub
     resource: stubs/gl.stub.php
@@ -33,7 +33,7 @@ Constants: `GL_VERTEX_SHADER`, `GL_FRAGMENT_SHADER`, `GL_COMPILE_STATUS`, `GL_LI
 
 # Buffers
 
-`glGenVertexArrays`, `glBindVertexArray`, `glDeleteVertexArrays`, `glGenBuffers`, `glBindBuffer`, `glBindBufferRange`, `glBufferData`, `glBufferSubData`, `glDeleteBuffers`, `glEnableVertexAttribArray`, `glDisableVertexAttribArray`, `glVertexAttribPointer`, `glMapBufferRange`, `glUnmapBuffer`, `glFenceSync`, `glClientWaitSync`, `glDeleteSync`.
+`glGenVertexArrays`, `glBindVertexArray`, `glDeleteVertexArrays`, `glGenBuffers`, `glBindBuffer`, `glBindBufferRange`, `glBufferData`, `glBufferSubData`, `glDeleteBuffers`, `glEnableVertexAttribArray`, `glDisableVertexAttribArray`, `glVertexAttribPointer`, `glVertexAttribDivisor`, `glMapBufferRange`, `glUnmapBuffer`, `glFenceSync`, `glClientWaitSync`, `glDeleteSync`.
 
 Handle: `GLsync`. `glGen*($n, &$names)` writes the list of names; `n < 0` is GL's `GL_INVALID_VALUE` and an empty list. `glDelete*($n, $names)` and `glDrawBuffers($n, $bufs)` take the count GL reads.
 
@@ -41,15 +41,15 @@ Constants: `GL_ARRAY_BUFFER`, `GL_ELEMENT_ARRAY_BUFFER`, `GL_PIXEL_PACK_BUFFER`,
 
 # Textures and framebuffers
 
-`glGenTextures`, `glBindTexture`, `glTexImage2D`, `glTexSubImage2D`, `glTexParameteri`, `glActiveTexture`, `glDeleteTextures`, `glPixelStorei`, `glGenFramebuffers`, `glBindFramebuffer`, `glFramebufferTexture2D`, `glCheckFramebufferStatus`, `glDeleteFramebuffers`, `glGenRenderbuffers`, `glBindRenderbuffer`, `glRenderbufferStorage`, `glRenderbufferStorageMultisample`, `glFramebufferRenderbuffer`, `glDeleteRenderbuffers`, `glBlitFramebuffer`, `glDrawBuffers`, `glReadBuffer`, `glReadPixels`.
+`glGenTextures`, `glBindTexture`, `glTexImage2D`, `glTexSubImage2D`, `glTexParameteri`, `glActiveTexture`, `glDeleteTextures`, `glGenSamplers`, `glBindSampler`, `glSamplerParameteri`, `glDeleteSamplers`, `glPixelStorei`, `glGenFramebuffers`, `glBindFramebuffer`, `glFramebufferTexture2D`, `glCheckFramebufferStatus`, `glDeleteFramebuffers`, `glGenRenderbuffers`, `glBindRenderbuffer`, `glRenderbufferStorage`, `glRenderbufferStorageMultisample`, `glFramebufferRenderbuffer`, `glDeleteRenderbuffers`, `glBlitFramebuffer`, `glDrawBuffers`, `glReadBuffer`, `glReadPixels`.
 
-Constants: `GL_TEXTURE_2D`, `GL_TEXTURE0`, `GL_RGBA`, `GL_BGRA` (desktop OpenGL: macOS only; OpenGL ES has none), `GL_BGRA_EXT` (EXT_texture_format_BGRA8888 from `<GLES2/gl2ext.h>`: Linux only, and usable only where the context lists the extension; there it is also the texture's internal format), `GL_RGBA8`, `GL_RGB`, `GL_RG`, `GL_RED`, `GL_RED_INTEGER`, `GL_R8`, `GL_R8UI`, `GL_R32UI`, `GL_RG32F`, `GL_RGBA32F`, `GL_DEPTH24_STENCIL8`, `GL_TEXTURE_MIN_FILTER`, `GL_TEXTURE_MAG_FILTER`, `GL_TEXTURE_WRAP_S`, `GL_TEXTURE_WRAP_T`, `GL_NEAREST`, `GL_LINEAR`, `GL_CLAMP_TO_EDGE`, `GL_UNPACK_ALIGNMENT`, `GL_UNPACK_ROW_LENGTH`, `GL_PACK_ALIGNMENT`, `GL_PACK_ROW_LENGTH`, `GL_UNPACK_SKIP_ROWS`, `GL_UNPACK_SKIP_PIXELS`, `GL_PACK_SKIP_ROWS`, `GL_PACK_SKIP_PIXELS`, `GL_FRAMEBUFFER`, `GL_READ_FRAMEBUFFER`, `GL_DRAW_FRAMEBUFFER`, `GL_RENDERBUFFER`, `GL_COLOR_ATTACHMENT0`, `GL_DEPTH_STENCIL_ATTACHMENT`, `GL_FRAMEBUFFER_COMPLETE`, `GL_COLOR_BUFFER_BIT`, `GL_DEPTH_BUFFER_BIT`, `GL_STENCIL_BUFFER_BIT`, `GL_PIXEL_PACK_BUFFER_BINDING`, `GL_DRAW_FRAMEBUFFER_BINDING`, `GL_READ_FRAMEBUFFER_BINDING`.
+Constants: `GL_TEXTURE_2D`, `GL_TEXTURE0`, `GL_RGBA`, `GL_BGRA` (desktop OpenGL: macOS only; OpenGL ES has none), `GL_BGRA_EXT` (EXT_texture_format_BGRA8888 from `<GLES2/gl2ext.h>`: Linux only, and usable only where the context lists the extension; there it is also the texture's internal format), `GL_RGBA8`, `GL_RGB`, `GL_RG`, `GL_RED`, `GL_RED_INTEGER`, `GL_R8`, `GL_R8UI`, `GL_R32UI`, `GL_RG32F`, `GL_RGBA32F`, `GL_DEPTH24_STENCIL8`, `GL_TEXTURE_MIN_FILTER`, `GL_TEXTURE_MAG_FILTER`, `GL_TEXTURE_WRAP_S`, `GL_TEXTURE_WRAP_T`, `GL_NEAREST`, `GL_LINEAR`, `GL_CLAMP_TO_EDGE`, `GL_REPEAT`, `GL_MIRRORED_REPEAT`, `GL_UNPACK_ALIGNMENT`, `GL_UNPACK_ROW_LENGTH`, `GL_PACK_ALIGNMENT`, `GL_PACK_ROW_LENGTH`, `GL_UNPACK_SKIP_ROWS`, `GL_UNPACK_SKIP_PIXELS`, `GL_PACK_SKIP_ROWS`, `GL_PACK_SKIP_PIXELS`, `GL_FRAMEBUFFER`, `GL_READ_FRAMEBUFFER`, `GL_DRAW_FRAMEBUFFER`, `GL_RENDERBUFFER`, `GL_COLOR_ATTACHMENT0`, `GL_DEPTH_STENCIL_ATTACHMENT`, `GL_FRAMEBUFFER_COMPLETE`, `GL_FRAMEBUFFER_UNDEFINED` (what `glCheckFramebufferStatus` answers for the default framebuffer of a context with no window), `GL_COLOR_BUFFER_BIT`, `GL_DEPTH_BUFFER_BIT`, `GL_STENCIL_BUFFER_BIT`, `GL_PIXEL_PACK_BUFFER_BINDING`, `GL_DRAW_FRAMEBUFFER_BINDING`, `GL_READ_FRAMEBUFFER_BINDING`.
 
 # Draws
 
-`glViewport`, `glScissor`, `glEnable`, `glDisable`, `glBlendFunc`, `glBlendFuncSeparate`, `glBlendEquation`, `glColorMask`, `glClearColor`, `glClearStencil`, `glClear`, `glStencilFunc`, `glStencilOp`, `glStencilOpSeparate`, `glStencilMask`, `glCullFace`, `glFrontFace`, `glDrawArrays`, `glDrawElements`.
+`glViewport`, `glScissor`, `glEnable`, `glDisable`, `glBlendFunc`, `glBlendFuncSeparate`, `glBlendEquation`, `glColorMask`, `glClearColor`, `glClearStencil`, `glClear`, `glStencilFunc`, `glStencilOp`, `glStencilOpSeparate`, `glStencilMask`, `glCullFace`, `glFrontFace`, `glDrawArrays`, `glDrawElements`, `glDrawArraysInstanced`, `glDrawElementsInstanced`.
 
-Constants: `GL_BLEND`, `GL_SCISSOR_TEST`, `GL_STENCIL_TEST`, `GL_DEPTH_TEST`, `GL_CULL_FACE`, `GL_SRC_ALPHA`, `GL_ONE_MINUS_SRC_ALPHA`, `GL_ONE`, `GL_ZERO`, `GL_FUNC_ADD`, `GL_ALWAYS`, `GL_NEVER`, `GL_EQUAL`, `GL_NOTEQUAL`, `GL_KEEP`, `GL_REPLACE`, `GL_INVERT`, `GL_INCR_WRAP`, `GL_DECR_WRAP`, `GL_FRONT`, `GL_BACK`, `GL_FRONT_AND_BACK`, `GL_CW`, `GL_CCW`, `GL_TRIANGLES`, `GL_TRIANGLE_STRIP`, `GL_TRIANGLE_FAN`, `GL_LINES`, `GL_POINTS`.
+Constants: `GL_BLEND`, `GL_SCISSOR_TEST`, `GL_STENCIL_TEST`, `GL_DEPTH_TEST`, `GL_CULL_FACE`, `GL_SRC_ALPHA`, `GL_ONE_MINUS_SRC_ALPHA`, `GL_SRC_COLOR`, `GL_ONE_MINUS_SRC_COLOR`, `GL_DST_COLOR`, `GL_ONE_MINUS_DST_COLOR`, `GL_DST_ALPHA`, `GL_ONE_MINUS_DST_ALPHA`, `GL_ONE`, `GL_ZERO`, `GL_FUNC_ADD`, `GL_FUNC_SUBTRACT`, `GL_FUNC_REVERSE_SUBTRACT`, `GL_MIN`, `GL_MAX`, `GL_ALWAYS`, `GL_NEVER`, `GL_EQUAL`, `GL_NOTEQUAL`, `GL_LESS`, `GL_LEQUAL`, `GL_GREATER`, `GL_GEQUAL`, `GL_KEEP`, `GL_REPLACE`, `GL_INVERT`, `GL_INCR_WRAP`, `GL_DECR_WRAP`, `GL_INCR`, `GL_DECR`, `GL_FRONT`, `GL_BACK`, `GL_FRONT_AND_BACK`, `GL_CW`, `GL_CCW`, `GL_TRIANGLES`, `GL_TRIANGLE_STRIP`, `GL_TRIANGLE_FAN`, `GL_LINES`, `GL_POINTS`.
 
 # CGL (macOS)
 
