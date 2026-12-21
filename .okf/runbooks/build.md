@@ -19,7 +19,9 @@ sources:
 
 `bash install-macos.sh` builds in a temp copy for Homebrew php@8.4 (`php84`, NTS) and php@8.4-zts (`zhp`). It installs `opengl.so`, ad-hoc signs it, and writes `30-opengl.ini`. OpenGL.framework is the SDK's. The build defines `GL_SILENCE_DEPRECATION`.[^mac]
 
-`bash install-debian-trixie.sh` builds in the tree with phpize, installs `opengl.so`, and removes the build output. It requires `libegl-dev` and `libgles-dev` (`apt install libegl-dev libgles-dev`). pkg-config must see `egl` 1.5 and `glesv2`. The script prefers the distro pkg-config directory over `/usr/local`.[^pi]
+`bash install-debian-trixie.sh` builds in the tree with phpize, installs `opengl.so`, and removes the build output. It requires `libegl-dev`, `libgles-dev` and `libwayland-dev`. pkg-config must see `egl` 1.5, `glesv2` and `wayland-egl`. The script prefers the distro pkg-config directory over `/usr/local`.[^pi]
+
+Pest 5 needs ext-posi for pixel readback on each PHP under test. APT installs the linked libraries and the Mesa EGL and DRI drivers. Homebrew uses the system OpenGL framework. A pushed `v*` tag dispatches both package builds.
 
 ```bash
 php84 --ri opengl && zhp --ri opengl

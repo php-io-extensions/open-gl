@@ -78,7 +78,7 @@ it('reads exact words from an R32UI texture through a usampler2D', function (): 
         uniform highp usampler2D words;
         out vec4 color;
         void main() {
-            uint word = texelFetch(words, ivec2(int(gl_FragCoord.x), 0), 0).r;
+            highp uint word = texelFetch(words, ivec2(int(gl_FragCoord.x), 0), 0).r;
             color = vec4(float(word & 255u), float((word >> 8) & 255u), float((word >> 16) & 255u), float(word >> 24)) / 255.0;
         }
         GLSL);
@@ -92,16 +92,16 @@ it('reads exact words from an R32UI texture through a usampler2D', function (): 
     glBindTexture(GL_TEXTURE_2D, $textures[0]);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-    $words = [0x04030201, 0xFF80407F, 0x00000000, 0xDEADBEEF, 1, 2, 3, 4];
+    $words = hex2bin('010203047f4080ff00000000efbeadde') . pack('V4', 1, 2, 3, 4);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_R32UI, 8, 1, 0, GL_RED_INTEGER, GL_UNSIGNED_INT, pack('V8', ...$words));
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_R32UI, 8, 1, 0, GL_RED_INTEGER, GL_UNSIGNED_INT, $words);
     glUseProgram($program);
     glUniform1i(glGetUniformLocation($program, 'words'), 0);
 
     drawCover($program);
     expect(glGetError())->toBe(GL_NO_ERROR);
     $row = readPixels(0, 0, 8, 1, GL_RGBA, GL_UNSIGNED_BYTE, 32);
-    expect(array_values(unpack('V8', $row)))->toBe($words);
+    expect($row)->toBe($words);
 });
 
 it('stores RG32F and RGBA32F texels as given', function (): void {

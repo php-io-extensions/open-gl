@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
-        php: ['8.4', '8.5']
+        os: [ubuntu-24.04, macos-15, macos-26]
+        php: ['8.4', '8.5', '8.6']
         ts: [nts, zts]
 
     steps:
@@ -23,7 +23,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          tools: none
+          tools: composer
         env:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
@@ -32,7 +32,20 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            pkg-config libegl-dev libgles-dev libwayland-dev
+            pkg-config libegl-dev libgles-dev libwayland-dev libegl-mesa0 libgl1-mesa-dri
+
+      - name: Check out ext-posi for pixel readback tests
+        uses: actions/checkout@v4
+        with:
+          repository: php-io-extensions/posi
+          path: posi
+
+      - name: Build ext-posi
+        working-directory: posi
+        run: |
+          phpize
+          ./configure --enable-posi
+          make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
 
       - name: Build
         run: |
@@ -41,8 +54,14 @@ jobs:
           make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
 
       - name: Load
-        # Surfaceless EGL / CGL tests need a GPU or a desktop session, same
-        # as glfw and sdl3, so CI only builds and loads the module.
         run: |
           php -n -d extension="$PWD/modules/opengl.so" -r 'exit(extension_loaded("opengl") ? 0 : 1);'
           php -n -d extension="$PWD/modules/opengl.so" --ri opengl
+
+      - name: Test
+        run: |
+          mkdir -p "$RUNNER_TEMP/php-ini"
+          echo "extension=$PWD/posi/modules/posi.so" > "$RUNNER_TEMP/php-ini/posi.ini"
+          export PHP_INI_SCAN_DIR=":$RUNNER_TEMP/php-ini"
+          composer install --no-interaction --no-progress
+          php -d extension="$PWD/modules/opengl.so" -d memory_limit=128M vendor/bin/pest --ci

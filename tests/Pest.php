@@ -72,7 +72,7 @@ function glContext(): void
     }
 
     if (MAC) {
-        $attribs = [kCGLPFAOpenGLProfile, kCGLOGLPVersion_GL4_Core, kCGLPFAAccelerated, kCGLPFAColorSize, 24, kCGLPFAAlphaSize, 8, 0];
+        $attribs = [kCGLPFAOpenGLProfile, kCGLOGLPVersion_GL4_Core, kCGLPFAColorSize, 24, kCGLPFAAlphaSize, 8, 0];
         CGLChoosePixelFormat($attribs, $pixelFormat, $count) === kCGLNoError || throw new RuntimeException('CGLChoosePixelFormat');
         CGLCreateContext($pixelFormat, null, $context) === kCGLNoError || throw new RuntimeException('CGLCreateContext');
         CGLDestroyPixelFormat($pixelFormat);
@@ -135,13 +135,19 @@ function programLog(int $program): string
     return $log;
 }
 
-/** glReadPixels into an ext-fb buffer of at least $length bytes: the first $length bytes GL wrote. */
+/** glReadPixels into ext-posi test memory of at least $length bytes: the first $length bytes GL wrote. */
 function readPixels(int $x, int $y, int $width, int $height, int $format, int $type, int $length): string
 {
-    $target = new FbBuffer(new FbFormat(FB_LAYOUT_RGBA8888, channelOrder: FB_CHANNELS_RGBA), max(1, intdiv($length + 3, 4)), 1);
-    glReadPixels($x, $y, $width, $height, $format, $type, $target->pointer());
+    $size = max(4, intdiv($length + 3, 4) * 4);
+    $target = posi_mem_alloc($size);
 
-    return substr($target->bytes(), 0, $length);
+    try {
+        glReadPixels($x, $y, $width, $height, $format, $type, $target);
+
+        return posi_mem_read($target, $length);
+    } finally {
+        posi_mem_free($target);
+    }
 }
 
 /** The flat program: attribute 0 is the point, uniform `rgba` the colour. */

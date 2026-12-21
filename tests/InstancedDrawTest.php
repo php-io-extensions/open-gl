@@ -21,7 +21,7 @@ out vec4 color;
 void main() { color = instance == 0 ? vec4(1.0, 0.0, 0.0, 1.0) : vec4(0.0, 1.0, 0.0, 1.0); }
 GLSL;
 
-it('draws each instance of an instanced draw', function (): void {
+it('draws both instances', function (bool $indexed): void {
     glContext();
     glGenTextures(1, $textures);
     glBindTexture(GL_TEXTURE_2D, $textures[0]);
@@ -42,7 +42,15 @@ it('draws each instance of an instanced draw', function (): void {
     glBindVertexArray($arrays[0]);
     glUseProgram($program);
 
-    glDrawArraysInstanced(GL_TRIANGLES, 0, 6, 2);
+    if ($indexed) {
+        glGenBuffers(1, $buffers);
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, $buffers[0]);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER, 12, pack('v6', 0, 1, 2, 3, 4, 5), GL_STATIC_DRAW);
+        glDrawElementsInstanced(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, 0, 2);
+        glDeleteBuffers(1, $buffers);
+    } else {
+        glDrawArraysInstanced(GL_TRIANGLES, 0, 6, 2);
+    }
 
     expect(glGetError())->toBe(GL_NO_ERROR)
         ->and(readPixels(1, 4, 1, 1, GL_RGBA, GL_UNSIGNED_BYTE, 4))->toBe("\xff\x00\x00\xff")
@@ -52,23 +60,7 @@ it('draws each instance of an instanced draw', function (): void {
     glDeleteVertexArrays(1, $arrays);
     glDeleteFramebuffers(1, $framebuffers);
     glDeleteTextures(1, $textures);
-});
-
-it('hands an indexed instanced draw to GL, which refuses an index type it does not take', function (): void {
-    glContext();
-    glGenVertexArrays(1, $arrays);
-    glBindVertexArray($arrays[0]);
-    glGenBuffers(1, $buffers);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, $buffers[0]);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, 12, null, GL_STATIC_DRAW);
-
-    glDrawElementsInstanced(GL_TRIANGLES, 3, GL_FLOAT, 0, 2);
-
-    expect(glGetError())->toBe(0x0500); // GL_INVALID_ENUM
-
-    glDeleteBuffers(1, $buffers);
-    glDeleteVertexArrays(1, $arrays);
-});
+})->with(['arrays' => [false], 'indexed' => [true]]);
 
 it('sets an attribute divisor, which GL refuses for an attribute past its limit', function (): void {
     glContext();

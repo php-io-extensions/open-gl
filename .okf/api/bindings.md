@@ -33,7 +33,7 @@ Constants: `GL_VERTEX_SHADER`, `GL_FRAGMENT_SHADER`, `GL_COMPILE_STATUS`, `GL_LI
 
 # Buffers
 
-`glGenVertexArrays`, `glBindVertexArray`, `glDeleteVertexArrays`, `glGenBuffers`, `glBindBuffer`, `glBindBufferRange`, `glBufferData`, `glBufferSubData`, `glDeleteBuffers`, `glEnableVertexAttribArray`, `glDisableVertexAttribArray`, `glVertexAttribPointer`, `glVertexAttribDivisor`, `glMapBufferRange`, `glUnmapBuffer`, `glFenceSync`, `glClientWaitSync`, `glDeleteSync`.
+`glGenVertexArrays`, `glBindVertexArray`, `glDeleteVertexArrays`, `glGenBuffers`, `glBindBuffer`, `glBindBufferRange`, `glBufferData`, `glBufferSubData`, `glDeleteBuffers`, `glEnableVertexAttribArray`, `glDisableVertexAttribArray`, `glVertexAttribPointer`, `glVertexAttribIPointer` (an integer attribute, such as `GL_UNSIGNED_INT`, read as an integer), `glVertexAttribDivisor`, `glMapBufferRange`, `glUnmapBuffer`, `glFenceSync`, `glClientWaitSync`, `glDeleteSync`.
 
 Handle: `GLsync`. `glGen*($n, &$names)` writes the list of names; `n < 0` is GL's `GL_INVALID_VALUE` and an empty list. `glDelete*($n, $names)` and `glDrawBuffers($n, $bufs)` take the count GL reads.
 

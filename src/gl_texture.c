@@ -131,11 +131,22 @@ static size_t opengl_upload_bytes(GLenum format, GLenum type, zend_long width, z
 		alignment = 1;
 	}
 
-	stride = (size_t) (row_length > 0 ? row_length : (GLsizei) width) * pixel;
-	stride = (stride + (size_t) alignment - 1) / (size_t) alignment * (size_t) alignment;
-
-	return (size_t) (skip_rows > 0 ? skip_rows : 0) * stride + (size_t) (skip_pixels > 0 ? skip_pixels : 0) * pixel
-		+ stride * (size_t) ((GLsizei) height - 1) + (size_t) (GLsizei) width * pixel;
+	/* A span that overflows size_t cannot fit in any PHP string. */
+	size_t columns = row_length > 0 ? row_length : (GLsizei) width;
+	size_t rows = (size_t) skip_rows + (GLsizei) height - 1;
+	size_t tail = (size_t) skip_pixels + (GLsizei) width;
+	size_t total;
+	if (__builtin_mul_overflow(columns, pixel, &stride)
+			|| __builtin_add_overflow(stride, alignment - 1, &stride)) {
+		return SIZE_MAX;
+	}
+	stride = stride / alignment * alignment;
+	if (__builtin_mul_overflow(rows, stride, &total)
+			|| __builtin_mul_overflow(tail, pixel, &tail)
+			|| __builtin_add_overflow(total, tail, &total)) {
+		return SIZE_MAX;
+	}
+	return total;
 }
 
 static bool opengl_buffer_bound(GLenum binding)

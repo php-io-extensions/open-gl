@@ -257,6 +257,22 @@ ZEND_FUNCTION(glVertexAttribPointer)
 	glVertexAttribPointer((GLuint) index, (GLint) size, (GLenum) type, normalized ? GL_TRUE : GL_FALSE, (GLsizei) stride, (const void *) (uintptr_t) pointer);
 }
 
+ZEND_FUNCTION(glVertexAttribIPointer)
+{
+	zend_long index, size, type, stride, pointer;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(5, 5)
+		Z_PARAM_LONG(index)
+		Z_PARAM_LONG(size)
+		Z_PARAM_LONG(type)
+		Z_PARAM_LONG(stride)
+		Z_PARAM_LONG(pointer)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glVertexAttribIPointer((GLuint) index, (GLint) size, (GLenum) type, (GLsizei) stride, (const void *) (uintptr_t) pointer);
+}
+
 ZEND_FUNCTION(glVertexAttribDivisor)
 {
 	zend_long index, divisor;

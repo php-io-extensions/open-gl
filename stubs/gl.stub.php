@@ -429,6 +429,8 @@ function glDisableVertexAttribArray(int $index): void {}
 
 function glVertexAttribPointer(int $index, int $size, int $type, bool $normalized, int $stride, int $pointer): void {}
 
+function glVertexAttribIPointer(int $index, int $size, int $type, int $stride, int $pointer): void {}
+
 function glVertexAttribDivisor(int $index, int $divisor): void {}
 
 /** The mapped address, or 0 when GL fails. */

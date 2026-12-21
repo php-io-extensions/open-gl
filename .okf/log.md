@@ -1,5 +1,16 @@
 # Log
 
+## 2026-12-20
+
+* **0.12.0** uses standard C `offsetof` for PHP 8.6. Pixel upload sizing checks multiplication and addition before a span can wrap on armhf. Mapped addresses may have the sign bit set. [Data](architecture/data.md)
+* **Pest 5** uses ext-posi for readback. Tests check a completed fence without a deadline, draw indexed instances into a framebuffer, and compare R32UI bytes with full shader integer precision. The suite no longer relies on an unterminated EGL list or a particular driver error order.
+* **Packaging** dispatches the APT and Homebrew builds for version tags. Linux packages depend on Mesa for surfaceless EGL in addition to the linked libraries. macOS uses OpenGL.framework. [Build](runbooks/build.md)
+
+## 2026-12-17
+
+* **Bound**: `glVertexAttribIPointer`, core in OpenGL 4.1 and OpenGL ES 3.0, beside `glVertexAttribPointer` and with its offset as an `int`. `tests/BufferTest.php` feeds each of two instances a `GL_UNSIGNED_INT` attribute that picks its half and its colour. [bindings](api/bindings.md)
+* **Tests**: `readPixels()` reads into ext-posi test memory. It used ext-fb's `FbBuffer`, which no machine loads, so nine tests failed before any ran a GL call. 57 passed and 26 skipped on php84 and zhp; the skipped are the probe files, which need a probe build, and Linux's. [data](architecture/data.md)
+
 ## 2026-12-03
 
 * **Bound**: `GL_LESS` (0x0201, macOS `gl3.h` line 137, Homebrew `GLES3/gl3.h` line 221), beside the other compare constants, core in OpenGL 4.1 and OpenGL ES 3.0, so not guarded. `tests/SurfaceTest.php` finds it with every stub constant: 2 passed on php84 and zhp. [bindings](api/bindings.md)

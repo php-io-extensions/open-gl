@@ -5,6 +5,7 @@
 # include "config.h"
 #endif
 
+#include <stddef.h>
 #include "php.h"
 #include "zend_exceptions.h"
 #include "php_opengl.h"
@@ -59,7 +60,7 @@ typedef struct {
 
 static zend_always_inline opengl_handle *opengl_handle_from(zend_object *obj)
 {
-	return (opengl_handle *) ((char *) obj - XtOffsetOf(opengl_handle, std));
+	return (opengl_handle *) ((char *) obj - offsetof(opengl_handle, std));
 }
 
 /* The native pointer of a handle: NULL for null and for a released handle. */

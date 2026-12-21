@@ -77,6 +77,13 @@ it('uploads BGRA pixels through EXT_texture_format_BGRA8888, which read back as 
     glDeleteTextures(1, $textures);
 })->skip(! defined('GL_BGRA_EXT'), 'GL_BGRA_EXT is an OpenGL ES extension constant; the desktop OpenGL header has none');
 
+it('rejects a short upload even when the texture spans 4 GiB', function (): void {
+    glContext();
+    // 16K square RGBA32F takes 2^32 bytes. The size check runs before GL allocates storage.
+    expect(fn () => glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA32F, 16384, 16384, 0, GL_RGBA, GL_FLOAT, ''))
+        ->toThrow(ValueError::class, 'must hold');
+});
+
 it('sizes strings by the pixel-store alignment and row length', function (): void {
     [$framebuffer, $texture] = textureFramebuffer(3, 2);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 8);

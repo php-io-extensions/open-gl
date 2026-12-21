@@ -26,7 +26,7 @@ void opengl_handle_setup(zend_class_entry *ce)
 
 	if (!handlers_ready) {
 		memcpy(&opengl_handle_handlers, zend_get_std_object_handlers(), sizeof(zend_object_handlers));
-		opengl_handle_handlers.offset = XtOffsetOf(opengl_handle, std);
+		opengl_handle_handlers.offset = offsetof(opengl_handle, std);
 		opengl_handle_handlers.free_obj = opengl_free_object;
 		opengl_handle_handlers.clone_obj = NULL;
 		handlers_ready = true;

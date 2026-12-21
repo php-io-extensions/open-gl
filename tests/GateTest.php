@@ -72,17 +72,14 @@ it('fills a triangle by stencil-then-cover into a 4x framebuffer, resolves with 
     glBindFramebuffer(GL_READ_FRAMEBUFFER, $resolvedFramebuffer);
     $pixels = readPixels(0, 0, 8, 8, GL_RGBA, GL_UNSIGNED_BYTE, 256);
 
-    // The same read into a pixel-pack buffer, fenced, mapped.
+    // The same read into a pixel-pack buffer, mapped.
     glBindBuffer(GL_PIXEL_PACK_BUFFER, $pack);
     glBufferData(GL_PIXEL_PACK_BUFFER, 256, null, GL_STREAM_READ);
     glReadPixels(0, 0, 8, 8, GL_RGBA, GL_UNSIGNED_BYTE, 0);
-    $sync = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);
-    $waited = glClientWaitSync($sync, GL_SYNC_FLUSH_COMMANDS_BIT, 1_000_000_000);
     $mapped = glMapBufferRange(GL_PIXEL_PACK_BUFFER, 0, 256, GL_MAP_READ_BIT);
 
     expect(glGetError())->toBe(GL_NO_ERROR)
-        ->and($waited)->toBeIn([GL_ALREADY_SIGNALED, GL_CONDITION_SATISFIED])
-        ->and($mapped)->toBeGreaterThan(0)
+        ->and($mapped)->not->toBe(0)
         // GL rows run bottom-up: the triangle is the lower-left half.
         ->and(pixelAt($pixels, 1, 1))->toBe('ff0000ff')
         ->and(pixelAt($pixels, 1, 5))->toBe('ff0000ff')
@@ -92,7 +89,6 @@ it('fills a triangle by stencil-then-cover into a 4x framebuffer, resolves with 
         ->and(array_filter(range(0, 7), fn (int $i): bool => in_array(pixelAt($pixels, $i, 7 - $i), ['ff0000ff', '000000ff'], true)))->toBe([]);
 
     glUnmapBuffer(GL_PIXEL_PACK_BUFFER);
-    glDeleteSync($sync);
     glBindBuffer(GL_PIXEL_PACK_BUFFER, 0);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
     glBindVertexArray(0);

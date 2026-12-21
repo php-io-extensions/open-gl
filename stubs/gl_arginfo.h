@@ -1,5 +1,5 @@
 /* This is a generated file, edit the .stub.php file instead.
- * Stub hash: 3dbf9d6ff84d4e59aef87cd649eed48c0bf5af2c */
+ * Stub hash: 69e8504275c97c7526913fa9515016bc156ac45f */
 
 ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_glGetError, 0, 0, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -198,6 +198,14 @@ ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_glVertexAttribPointer, 0, 6, IS_
 	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, type, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, normalized, _IS_BOOL, 0)
+	ZEND_ARG_TYPE_INFO(0, stride, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, pointer, IS_LONG, 0)
+ZEND_END_ARG_INFO()
+
+ZEND_BEGIN_ARG_WITH_RETURN_TYPE_INFO_EX(arginfo_glVertexAttribIPointer, 0, 5, IS_VOID, 0)
+	ZEND_ARG_TYPE_INFO(0, index, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, size, IS_LONG, 0)
+	ZEND_ARG_TYPE_INFO(0, type, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, stride, IS_LONG, 0)
 	ZEND_ARG_TYPE_INFO(0, pointer, IS_LONG, 0)
 ZEND_END_ARG_INFO()
@@ -560,6 +568,7 @@ ZEND_FUNCTION(glDeleteBuffers);
 ZEND_FUNCTION(glEnableVertexAttribArray);
 ZEND_FUNCTION(glDisableVertexAttribArray);
 ZEND_FUNCTION(glVertexAttribPointer);
+ZEND_FUNCTION(glVertexAttribIPointer);
 ZEND_FUNCTION(glVertexAttribDivisor);
 ZEND_FUNCTION(glMapBufferRange);
 ZEND_FUNCTION(glUnmapBuffer);
@@ -660,6 +669,7 @@ static const zend_function_entry ext_functions[] = {
 	ZEND_FE(glEnableVertexAttribArray, arginfo_glEnableVertexAttribArray)
 	ZEND_FE(glDisableVertexAttribArray, arginfo_glDisableVertexAttribArray)
 	ZEND_FE(glVertexAttribPointer, arginfo_glVertexAttribPointer)
+	ZEND_FE(glVertexAttribIPointer, arginfo_glVertexAttribIPointer)
 	ZEND_FE(glVertexAttribDivisor, arginfo_glVertexAttribDivisor)
 	ZEND_FE(glMapBufferRange, arginfo_glMapBufferRange)
 	ZEND_FE(glUnmapBuffer, arginfo_glUnmapBuffer)

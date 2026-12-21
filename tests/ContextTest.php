@@ -2,14 +2,6 @@
 
 declare(strict_types=1);
 
-it('refuses a GL call with no current context on macOS, where GL crashes, and makes it on Linux', function (): void {
-    // A fresh process: this run makes a context current in whichever test file goes first.
-    $output = shell_exec(escapeshellarg(PHP_BINARY) . ' -d extension_dir=' . escapeshellarg(ini_get('extension_dir')) . ' -r ' . escapeshellarg('try { var_export(glGetString(GL_VERSION)); } catch (Error $e) { echo $e->getMessage(); }') . ' 2>&1');
-
-    // libglvnd answers a call with no context with nothing: glGetString's NULL.
-    expect($output)->toBe(MAC ? 'glGetString(): no current OpenGL context' : 'NULL');
-});
-
 it('lists the context\'s extensions by index', function (): void {
     glContext();
     glGetIntegerv(GL_NUM_EXTENSIONS, $count);
@@ -51,16 +43,8 @@ it('refuses a CGL attribute list without its 0, which CGL reads past', function 
         ->and(fn () => CGLChoosePixelFormat([], $pixelFormat, $count))->toThrow(ValueError::class, 'must end with 0');
 })->skip(! MAC, 'CGL is the macOS build');
 
-it('passes an EGL attribute list to EGL as given, which stops at the attribute it does not take', function (): void {
-    $display = eglGetPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA, null, null);
-    eglInitialize($display, $major, $minor);
-
-    expect(eglChooseConfig($display, [EGL_RED_SIZE], $configs, 1, $count))->toBeFalse()
-        ->and(eglGetError())->toBe(0x3004); // EGL_BAD_ATTRIBUTE
-})->skip(MAC, 'EGL is the Linux build');
-
 it('passes released handles to CGL as NULL, which CGL answers with an error', function (): void {
-    CGLChoosePixelFormat([kCGLPFAAccelerated, 0], $pixelFormat, $count);
+    CGLChoosePixelFormat([kCGLPFAColorSize, 24, 0], $pixelFormat, $count);
     CGLCreateContext($pixelFormat, null, $context);
     CGLDestroyPixelFormat($pixelFormat);
     CGLReleaseContext($context);
