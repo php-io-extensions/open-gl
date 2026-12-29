@@ -203,6 +203,30 @@ ZEND_FUNCTION(glStencilMask)
 	glStencilMask((GLuint) mask);
 }
 
+ZEND_FUNCTION(glDepthFunc)
+{
+	zend_long func;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_LONG(func)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glDepthFunc((GLenum) func);
+}
+
+ZEND_FUNCTION(glDepthMask)
+{
+	bool flag;
+
+	OPENGL_REQUIRE_CONTEXT();
+	ZEND_PARSE_PARAMETERS_START(1, 1)
+		Z_PARAM_BOOL(flag)
+	ZEND_PARSE_PARAMETERS_END();
+
+	glDepthMask(flag ? GL_TRUE : GL_FALSE);
+}
+
 ZEND_FUNCTION(glCullFace)
 {
 	zend_long mode;

@@ -74,6 +74,18 @@ const GL_MAX_VIEWPORT_DIMS = UNKNOWN;
  */
 const GL_MAX_TEXTURE_SIZE = UNKNOWN;
 
+/**
+ * @var int
+ * @cvalue GL_MAX_COLOR_ATTACHMENTS
+ */
+const GL_MAX_COLOR_ATTACHMENTS = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_MAX_DRAW_BUFFERS
+ */
+const GL_MAX_DRAW_BUFFERS = UNKNOWN;
+
 function glGetError(): int {}
 
 function glGetString(int $name): ?string {}
@@ -534,6 +546,18 @@ const GL_DEPTH24_STENCIL8 = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_DEPTH_STENCIL
+ */
+const GL_DEPTH_STENCIL = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_UNSIGNED_INT_24_8
+ */
+const GL_UNSIGNED_INT_24_8 = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_TEXTURE_MIN_FILTER
  */
 const GL_TEXTURE_MIN_FILTER = UNKNOWN;
@@ -666,9 +690,57 @@ const GL_COLOR_ATTACHMENT0 = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_COLOR_ATTACHMENT1
+ */
+const GL_COLOR_ATTACHMENT1 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_COLOR_ATTACHMENT2
+ */
+const GL_COLOR_ATTACHMENT2 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_COLOR_ATTACHMENT3
+ */
+const GL_COLOR_ATTACHMENT3 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_COLOR_ATTACHMENT4
+ */
+const GL_COLOR_ATTACHMENT4 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_COLOR_ATTACHMENT5
+ */
+const GL_COLOR_ATTACHMENT5 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_COLOR_ATTACHMENT6
+ */
+const GL_COLOR_ATTACHMENT6 = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_COLOR_ATTACHMENT7
+ */
+const GL_COLOR_ATTACHMENT7 = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_DEPTH_STENCIL_ATTACHMENT
  */
 const GL_DEPTH_STENCIL_ATTACHMENT = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_DEPTH_ATTACHMENT
+ */
+const GL_DEPTH_ATTACHMENT = UNKNOWN;
 
 /**
  * @var int
@@ -1089,6 +1161,10 @@ function glStencilOp(int $sfail, int $dpfail, int $dppass): void {}
 function glStencilOpSeparate(int $face, int $sfail, int $dpfail, int $dppass): void {}
 
 function glStencilMask(int $mask): void {}
+
+function glDepthFunc(int $func): void {}
+
+function glDepthMask(bool $flag): void {}
 
 function glCullFace(int $mode): void {}
 

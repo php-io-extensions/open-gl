@@ -1,9 +1,15 @@
 # Log
 
+## 2026-12-28
+
+* **0.12.1**: the version in `php_opengl.h` and `composer.json`, for the two calls and the constants below.
+* **Bound**: the constants a framebuffer of more than one colour needs, and a depth and stencil texture. `GL_COLOR_ATTACHMENT1` to `GL_COLOR_ATTACHMENT7`, `GL_DEPTH_ATTACHMENT`, the limits `GL_MAX_COLOR_ATTACHMENTS` and `GL_MAX_DRAW_BUFFERS`, and the pair `GL_DEPTH_STENCIL` and `GL_UNSIGNED_INT_24_8`. Each is in the OpenGL 4.1 and the OpenGL ES 3.0 header. No function was missing. `tests/TargetTest.php` attaches two colours and a depth and stencil texture, clears both colours with one clear and reads each, and reads the two limits. On a Mac, PHP 8.4 ZTS, OpenGL 4.1: 59 passed, 25 skipped. [bindings](api/bindings.md)
+* **Bound**: `glDepthFunc` and `glDepthMask`, core in OpenGL 4.1 and OpenGL ES 3.0, so not guarded; the compare constants were bound already. The clear depth is not bound: a context starts with 1, the far value. `tests/DepthTest.php` draws a near and a far triangle over one another, with depth written and not, and reads the pixel. [bindings](api/bindings.md)
+
 ## 2026-12-20
 
 * **0.12.0** uses standard C `offsetof` for PHP 8.6. Pixel upload sizing checks multiplication and addition before a span can wrap on armhf. Mapped addresses may have the sign bit set. [Data](architecture/data.md)
-* **Pest 5** uses ext-posi for readback. Tests check a completed fence without a deadline, draw indexed instances into a framebuffer, and compare R32UI bytes with full shader integer precision. The suite no longer relies on an unterminated EGL list or a particular driver error order.
+* **Pest 5** uses ext-posi for readback. Tests check a completed fence without a deadline, draw indexed instances into a framebuffer, and compare R32UI bytes with full shader integer precision. The suite no longer relies on an unterminated EGL list or on one OpenGL implementation's error order.
 * **Packaging** dispatches the APT and Homebrew builds for version tags. Linux packages depend on Mesa for surfaceless EGL in addition to the linked libraries. macOS uses OpenGL.framework. [Build](runbooks/build.md)
 
 ## 2026-12-17

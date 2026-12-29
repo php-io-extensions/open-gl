@@ -63,5 +63,5 @@ it('exposes every class, enum and method the stubs declare', function (): void {
 });
 
 it('reports its version', function (): void {
-    expect(phpversion('opengl'))->toBe('0.12.0');
+    expect(phpversion('opengl'))->toBe('0.12.1');
 });

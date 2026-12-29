@@ -21,7 +21,7 @@ sources:
 
 `bash install-debian-trixie.sh` builds in the tree with phpize, installs `opengl.so`, and removes the build output. It requires `libegl-dev`, `libgles-dev` and `libwayland-dev`. pkg-config must see `egl` 1.5, `glesv2` and `wayland-egl`. The script prefers the distro pkg-config directory over `/usr/local`.[^pi]
 
-Pest 5 needs ext-posi for pixel readback on each PHP under test. APT installs the linked libraries and the Mesa EGL and DRI drivers. Homebrew uses the system OpenGL framework. A pushed `v*` tag dispatches both package builds.
+Pest 5 needs ext-posi for pixel readback on each PHP under test. APT installs the linked libraries and Mesa's `libegl-mesa0` and `libgl1-mesa-dri`. Homebrew uses the system OpenGL framework. A pushed `v*` tag dispatches both package builds.
 
 ```bash
 php84 --ri opengl && zhp --ri opengl
