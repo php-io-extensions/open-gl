@@ -1,5 +1,9 @@
 # Log
 
+## 2026-12-30
+
+* **Bound**: `GL_R16I`, `GL_RGBA8UI`, `GL_RGBA_INTEGER` and `GL_SHORT`, for textures of signed 16-bit and four-byte whole numbers. Each is in the OpenGL 4.1 and the OpenGL ES 3.0 header. `tests/UniformBlockTest.php` reads both through integer samplers, one with a texel written over by `glTexSubImage2D`. [bindings](api/bindings.md)
+
 ## 2026-12-28
 
 * **0.12.1**: the version in `php_opengl.h` and `composer.json`, for the two calls and the constants below.

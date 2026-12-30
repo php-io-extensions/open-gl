@@ -104,6 +104,41 @@ it('reads exact words from an R32UI texture through a usampler2D', function (): 
     expect($row)->toBe($words);
 });
 
+it('reads signed and four-byte whole numbers as stored, and rows written over', function (): void {
+    glContext();
+    $program = blockProgram(<<<'GLSL'
+        uniform highp isampler2D shorts;
+        uniform highp usampler2D fours;
+        out vec4 color;
+        void main() {
+            ivec2 at = ivec2(int(gl_FragCoord.x), 0);
+            highp int number = texelFetch(shorts, at, 0).r;
+            color = vec4(float(max(-number, 0)), float(max(number, 0)), float(texelFetch(fours, at, 0).b), float(texelFetch(fours, at, 0).a)) / 255.0;
+        }
+        GLSL);
+    targetFramebuffer();
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(2, $textures);
+
+    foreach ([[GL_R16I, GL_RED_INTEGER, GL_SHORT, pack('v2', -2 & 0xFFFF, 7)], [GL_RGBA8UI, GL_RGBA_INTEGER, GL_UNSIGNED_BYTE, "\1\2\3\4\0\0\0\0"]] as $unit => [$internal, $format, $type, $texels]) {
+        glActiveTexture(GL_TEXTURE0 + $unit);
+        glBindTexture(GL_TEXTURE_2D, $textures[$unit]);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexImage2D(GL_TEXTURE_2D, 0, $internal, 2, 1, 0, $format, $type, $texels);
+    }
+
+    glTexSubImage2D(GL_TEXTURE_2D, 0, 1, 0, 1, 1, GL_RGBA_INTEGER, GL_UNSIGNED_BYTE, "\5\6\7\10");
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+    glUseProgram($program);
+    glUniform1i(glGetUniformLocation($program, 'shorts'), 0);
+    glUniform1i(glGetUniformLocation($program, 'fours'), 1);
+    drawCover($program);
+
+    expect(glGetError())->toBe(GL_NO_ERROR)
+        ->and(bin2hex(readPixels(0, 0, 2, 1, GL_RGBA, GL_UNSIGNED_BYTE, 8)))->toBe('0200030400070708');
+});
+
 it('stores RG32F and RGBA32F texels as given', function (): void {
     glContext();
     foreach ([[GL_RG32F, GL_RG, 2], [GL_RGBA32F, GL_RGBA, 4]] as [$internal, $format, $channels]) {

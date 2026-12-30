@@ -281,6 +281,24 @@ const GL_RED_INTEGER = UNKNOWN;
 
 /**
  * @var int
+ * @cvalue GL_R16I
+ */
+const GL_R16I = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_RGBA8UI
+ */
+const GL_RGBA8UI = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_RGBA_INTEGER
+ */
+const GL_RGBA_INTEGER = UNKNOWN;
+
+/**
+ * @var int
  * @cvalue GL_RG
  */
 const GL_RG = UNKNOWN;
@@ -332,6 +350,12 @@ const GL_FLOAT = UNKNOWN;
  * @cvalue GL_UNSIGNED_BYTE
  */
 const GL_UNSIGNED_BYTE = UNKNOWN;
+
+/**
+ * @var int
+ * @cvalue GL_SHORT
+ */
+const GL_SHORT = UNKNOWN;
 
 /**
  * @var int
